@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IAS Stress Buster 🌿</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  scroll-behavior:smooth;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  gap:10px;
+  padding:12px;
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(10px);
+  z-index:100;
+  overflow-x:auto;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:20px;
+  background:rgba(255,255,255,.15);
+  white-space:nowrap;
+  transition:.3s;
+}
+nav a:hover{
+  background:#00ffd5;
+  color:#000;
+}
+
+/* ===== INTRO ===== */
+.intro-section{
+  min-height:100vh;
+  padding:140px 30px 60px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.intro-card{
+  max-width:850px;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:50px;
+  box-shadow:0 30px 60px rgba(0,0,0,.4);
+  line-height:1.7;
+  animation:fadeInUp 1.2s ease;
+}
+
+.intro-card h1{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:2.4rem;
+}
+
+.intro-card p{
+  font-size:1.08rem;
+  opacity:.95;
+  margin-bottom:18px;
+}
+
+.intro-end{
+  text-align:center;
+  font-weight:600;
+  margin-top:30px;
+  font-size:1.15rem;
+}
+
+@keyframes fadeInUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  min-height:100vh;
+  padding:120px 30px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.glass{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(15px);
+}
+
+/* ===== CARDS ===== */
+.card{
+  max-width:600px;
+  width:100%;
+  padding:45px;
+  border-radius:25px;
+  background:rgba(255,255,255,.18);
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+  cursor:pointer;
+  transition:.4s;
+  text-align:center;
+}
+.card:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,.28);
+}
+.card h2{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+.card p{
+  opacity:.9;
+  font-size:1.05rem;
+}
+
+/* ===== FULLSCREEN ===== */
+#fullscreen{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:none;
+  z-index:9999;
+  animation:fadeIn .4s;
+}
+
+/* Loading overlay */
+#loader{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:rgba(0,0,0,.85);
+  color:white;
+  font-size:1.1rem;
+  letter-spacing:.3px;
+  z-index:10001;
+}
+#loader span{
+  margin-top:12px;
+  opacity:.85;
+}
+
+#fullscreen iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:24px;
+  background:rgba(255,255,255,.2);
+  border:none;
+  color:white;
+  padding:10px 14px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:10002;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* ===== FOOTER ===== */
+footer{
+  padding:30px;
+  text-align:center;
+  background:#000;
+  opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#s1">💬 Motivation</a>
+  <a href="#s2">😊 Mood</a>
+  <a href="#s3">🎨 Doodle</a>
+  <a href="#s4">🧠 Mindset</a>
+  <a href="#s5">⏰ Timer</a>
+  <a href="#s6">🌍 World</a>
+  <a href="#s7">📝 Future</a>
+  <a href="#s8">🌬️ Breathing</a>
+  <a href="#s9">🎙️ Voice</a>
+  <a href="#s10">🎧 Music</a>
+  <a href="#s11">📽️ Videos</a>
+  <a href="#s12">🙆‍♀️ Exercise</a>
+  <a href="#s13">📚 Books</a>
+  <a href="#DC1">🎮 games</a>
+</nav>
+  
+
+<!-- INTRO -->
+<div class="intro-section">
+  <div class="intro-card">
+    <h1>💙 A Small Note for You</h1>
+
+    <p>This app is made just for you.</p>
+
+    <p>
+      You once shared that going through the UPSC portions can sometimes feel very heavy and exhausting.
+      Keeping that in mind, I wanted to create something that could help you relax, calm your mind,
+      and feel a little lighter during those moments.
+    </p>
+
+    <p>
+      Whenever you feel stressed or mentally tired, open this app and choose anything you like.
+      There’s no pressure here — just comfort, calm, and care.
+    </p>
+
+    <p>
+      One small request — please check the supportive quotes daily,
+      at least until your birthday. I hope those words gently remind you that you’re not alone.
+    </p>
+
+    <p>
+      I don’t know if this will help you a lot or just a little,
+      but I made it with care because I wanted to do something for you.
+    </p>
+
+    <p>For a better experience, using this on a laptop will feel smoother.</p>
+
+    <p class="intro-end">
+      And last but not least — always stay happy 💙  
+      I am always rooting for you 🌱
+    </p>
+  </div>
+</div>
+
+<!-- SECTIONS (unchanged content kept) -->
+ <!-- SECTIONS -->
+<div id="s1" class="section glass">
+  <div class="card" onclick="openApp(1)">
+    <h2>💬 Supportive Quotes</h2>
+    <p>This is a quiet space made just for you.
+One calm thought, one soft sound — once a day.
+Come here whenever your mind needs rest 🌷</p>
+  </div>
+</div>
+
+<div id="s2" class="section">
+  <div class="card" onclick="openApp(2)">
+    <h2>😊 Mood Capture</h2>
+    <p>Whenever your mind feels tired or overwhelmed, come here and rest for a while.
+These sounds, words, and moments are reminders that you’re doing your best.
+One step at a time — you’ve got this.</p>
+  </div>
+</div>
+
+<div id="s3" class="section glass">
+  <div class="card" onclick="openApp(3)">
+    <h2>🎨 Doodle for Relax</h2>
+    <p>This is your safe space to relax—draw anything you feel, let your mind slow down, and remind yourself that you’re doing your best. I’m always cheering for you. 🌸</p>
+  </div>
+</div>
+
+<div id="s4" class="section">
+  <div class="card" onclick="openApp(4)">
+    <h2>🧠 Current Mindset</h2>
+    <p>ClearMind is a small safe space made just for you.
+Whenever your thoughts feel heavy or confusing, you can write them here freely — no judgement, no expectations.
+Every word you release is a step toward clarity, calm, and trusting yourself again. 🌿</p>
+  </div>
+</div>
+
+<div id="s5" class="section glass">
+  <div class="card" onclick="openApp(5)">
+    <h2>⏰ Focus / Relax Timer</h2>
+    <p>Gentle Study Flow is not about racing against time.
+It helps you plan your study gently, reflect honestly, and grow at your own pace.
+Every session is a reminder that consistency, not pressure, creates an IAS officer 🌿</p>
+  </div>
+</div>
+
+<div id="s6" class="section">
+  <div class="card" onclick="openApp(6)">
+    <h2>🌍 World Trip</h2>
+    <p>I created this app just for you! 🌿
+It lets you take a mental vacation anytime—choose a city, close your eyes, and immerse yourself in calming visuals, soothing sounds, and gentle guidance.
+No exams, no pressure—just a peaceful moment to refresh your mind and focus. 🧘‍♀️✨</p>
+  </div>
+</div>
+
+<div id="s7" class="section glass">
+  <div class="card" onclick="openApp(7)">
+    <h2>📝 Message to Future Me</h2>
+    <p>This app is your personal space to write letters to your future IAS self. Whenever you feel stressed, overwhelmed, or confused about your UPSC preparation, you can write down your thoughts, hopes, and encouragements. Each message is stored safely so you can revisit them anytime to see how far you’ve come.
+
+With its email-style interface, calming animations, and interactive dashboard, this app is designed to help you release stress, stay motivated, and keep a positive mindset throughout your journey.
+
+Think of it as a gentle reminder: “Your future self believes in you, and every effort counts.” 💌</p>
+  </div>
+</div>
+
+<div id="s8" class="section">
+  <div class="card" onclick="openApp(8)">
+    <h2>🌬️ Breathing Exercise</h2>
+    <p>This app is your personal mini stress-buster. It guides you through relaxing breathing exercises with simple instructions and smooth animations. Follow the circle to inhale, hold, and exhale, and let your mind reset before or after studying. Perfect for taking a mindful break, calming your nerves, and staying focused on your UPSC journey. 😌</p>
+  </div>
+</div>
+
+<div id="s9" class="section glass">
+  <div class="card" onclick="openApp(9)">
+    <h2>🎙️ Voice Dump</h2>
+    <p>Voice Dump” is a safe, calming space for you to release all your thoughts and stress. Just press the microphone button, speak freely, and let your worries float away. Every voice note is stored locally on your device, so you can revisit your feelings anytime. The app’s soothing animations and gentle visuals help you relax and reset your mind, giving you a peaceful break from UPSC pressures. Remember: it’s okay to pause, breathe, and take care of yourself—you’re doing great. 🌿💙</p>
+  </div>
+</div>
+
+<div id="s10" class="section">
+  <div class="card" onclick="openApp(10)">
+    <h2>🎧 Calm Music</h2>
+    <p>Hey Divya! This little app is your personal stress-buster designed just for you. 🎶
+Whenever UPSC feels overwhelming, just open this app and let the 528 Hz calming music guide you to a peaceful mind. With soft animations, floating visuals, and a curated playlist, you can relax, focus, or reset your energy anytime.
+
+Take a deep breath, press play, and remember – even the busiest minds need a calm pause. You’ve got this! 💛</p>
+  </div>
+</div>
+
+<div id="s11" class="section glass">
+  <div class="card" onclick="openApp(11)">
+    <h2>📽️ Funny Videos</h2>
+    <p>🌸 For You, Future IAS 🌸
+
+I created this small app just for you.
+Whenever UPSC feels heavy or your mind feels tired, open this app and take a gentle break.
+A few minutes of laughter, calm visuals, and simple joy can refresh your mind and help you come back stronger.</p>
+  </div>
+</div>
+
+<div id="s12" class="section">
+  <div class="card" onclick="openApp(12)">
+    <h2>🙆‍♀️ Exercise</h2>
+    <p>This app is made just for you — not to push you harder,
+but to remind you to pause, breathe, and take care of yourself.
+
+When UPSC feels heavy, come here for a few calm minutes.
+Stretch, walk, breathe… and begin again.
+
+You are doing your best, and that is enough. 🌱
+One step at a time — your journey matters.</p>
+  </div>
+</div>
+
+<div id="s13" class="section glass">
+  <div class="card" onclick="openApp(13)">
+    <h2>📚 Book reading</h2>
+    <p>T🌿 This app is just a pause for your mind.
+Read calmly, choose one topic without pressure.
+After 15 minutes, a gentle sound reminds you to begin.
+One small step is enough — you’ve got this 🤍</p>
+  </div>
+</div>
+<!-- … your sections stay exactly the same … -->
+
+<div id="DC1" class="section">
+  <div class="card" onclick="openApp(14)">
+    <h2>🎮 Mini games</h2>
+   <p>
+🎮 Play three gentle games:<br><br>
+
+👉 <b>Escape Game</b> – Improve focus and patience<br>
+👉 <b>Memory Game</b> – Train your mind calmly<br>
+👉 <b>Bubble Pop</b> – Release stress and negative thoughts<br><br>
+
+✨ Earn points and receive supportive messages that remind you every effort matters.<br><br>
+
+💖 Relax, play, and keep going — you’ve got this!
+</p>
+  </div>
+</div>
+
+<footer>
+  🌱 Built with care for an IAS dreamer
+</footer>
+
+<!-- FULLSCREEN -->
+<div id="fullscreen">
+  <button class="close-btn" onclick="closeFull()">✖</button>
+
+  <div id="loader">
+    🌿 Just a moment…
+    <span>Take a deep breath</span>
+  </div>
+
+  <iframe id="fullFrame"></iframe>
+</div>
+
+<script>
+const links = {
+  1: "https://upsc-aspirant-33.github.io/quotes/",
+  2: "https://stalwart-biscotti-95d4ce.netlify.app/",
+  3: "https://upsc-aspirant-33.github.io/doodle/",
+  4: "https://upsc-aspirant-33.github.io/mindset/",
+  5: "https://upsc-aspirant-33.github.io/timer/",
+  6: "https://spectacular-profiterole-7a3b4b.netlify.app/",
+  7: "https://upsc-aspirant-33.github.io/future/",
+  8: "https://upsc-aspirant-33.github.io/breathing/",
+  9: "https://upsc-aspirant-33.github.io/voice/",
+  10:"https://upsc-aspirant-33.github.io/music/",
+  11:"https://upsc-aspirant-33.github.io/videos/",
+  12:"https://upsc-aspirant-33.github.io/exercise/",
+  13:"https://upsc-aspirant-33.github.io/book/",
+  14:"https://upsc-aspirant-33.github.io/game/"
+};
+
+function openApp(n){
+  const frame = document.getElementById("fullFrame");
+  document.getElementById("fullscreen").style.display = "block";
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("loader").style.display = "flex";
+  frame.src = links[n];
+
+  frame.onload = () => {
+    document.getElementById("loader").style.display = "none";
+  };
+}
+
+function closeFull(){
+  document.getElementById("fullscreen").style.display = "none";
+  document.getElementById("fullFrame").src = "";
+  document.body.style.overflow = "auto";
+}
+</script>
+
+</body>
+</html>
